@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>AMD | Master NumPy, Pandas, Matplotlib & Seaborn</title>
+  <title>AMD | AI Engineer & Data Scientist | Master NumPy, Pandas, Matplotlib & Seaborn</title>
 
   <meta name="description"
-    content="Complete professional guide to NumPy, Pandas, Matplotlib and Seaborn with comprehensive concepts and examples.">
+    content="AMD - AI Engineer, Data Scientist & Generative AI Specialist. Complete professional guide to NumPy, Pandas, Matplotlib and Seaborn with 3D animations and interactive design.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,265 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 3D Profile Card Styles */
+    .profile-section {
+      perspective: 1000px;
+      padding: 3rem 0;
+      margin: 2rem 0;
+    }
+
+    .profile-container {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-card-3d {
+      flex: 1;
+      min-width: 280px;
+      perspective: 1000px;
+    }
+
+    .profile-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .profile-card-3d:hover .profile-card-inner {
+      transform: rotateY(8deg) rotateX(-5deg) scale(1.02);
+    }
+
+    .profile-card {
+      background: linear-gradient(135deg, rgba(45, 45, 37, 0.8) 0%, rgba(77, 78, 58, 0.6) 100%);
+      border: 1px solid rgba(184, 197, 242, 0.2);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 8px 32px rgba(13, 110, 253, 0.1),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(184, 197, 242, 0.1) 50%, transparent 70%);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .profile-image-container {
+      position: relative;
+      width: 180px;
+      height: 220px;
+      margin: 0 auto 1.5rem;
+      perspective: 1000px;
+    }
+
+    .profile-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 3px solid var(--neon-blue);
+      box-shadow: 
+        0 0 30px rgba(184, 197, 242, 0.5),
+        0 20px 40px rgba(0, 0, 0, 0.4);
+      animation: floatImage 6s ease-in-out infinite;
+    }
+
+    @keyframes floatImage {
+      0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+      50% { transform: translateY(-10px) rotateZ(0.5deg); }
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #B8C5F2 0%, #D95B83 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .profile-roles {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      background: rgba(184, 197, 242, 0.15);
+      border: 1px solid rgba(184, 197, 242, 0.3);
+      color: #B8C5F2;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .role-badge:hover {
+      background: rgba(184, 197, 242, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(184, 197, 242, 0.2);
+    }
+
+    .profile-bio {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(184, 197, 242, 0.08);
+      border-radius: 12px;
+      border: 1px solid rgba(184, 197, 242, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      background: rgba(184, 197, 242, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #848B9E;
+      margin-top: 0.25rem;
+    }
+
+    .profile-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn-social.linkedin {
+      border-color: #0A66C2;
+      color: #0A66C2;
+    }
+
+    .btn-social.linkedin:hover {
+      background: rgba(10, 102, 194, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(10, 102, 194, 0.2);
+    }
+
+    .btn-social.github {
+      border-color: #B8C5F2;
+      color: #B8C5F2;
+    }
+
+    .btn-social.github:hover {
+      background: rgba(184, 197, 242, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(184, 197, 242, 0.2);
+    }
+
+    /* 3D Animation for Cards */
+    @keyframes float3d {
+      0%, 100% {
+        transform: translateY(0) rotateX(0) rotateY(0);
+      }
+      33% {
+        transform: translateY(-15px) rotateX(2deg) rotateY(-2deg);
+      }
+      66% {
+        transform: translateY(-10px) rotateX(-2deg) rotateY(2deg);
+      }
+    }
+
+    .library-card-3d {
+      animation: float3d 4s ease-in-out infinite;
+    }
+
+    @media (max-width: 768px) {
+      .profile-container {
+        gap: 1.5rem;
+      }
+
+      .profile-title {
+        font-size: 1.8rem;
+      }
+
+      .profile-info {
+        min-width: auto;
+      }
+
+      .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .profile-cta {
+        flex-direction: column;
+      }
+
+      .btn-social {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  </style>
 
   <script src="js/main.js" defer></script>
 </head>
@@ -47,17 +306,64 @@
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- 3D Profile Hero Section -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">3D Interactive Learning Platform</div>
-      <h1>Master the Core of <span class="text-gradient">Data Science</span></h1>
-      <p>A complete, professional guide covering every essential concept of <strong>NumPy</strong>,
-        <strong>Pandas</strong>, <strong>Matplotlib</strong> and <strong>Seaborn</strong> with clear examples, best
-        practices and interactive design.</p>
-      <div class="hero-cta">
-        <a href="numpy.html" class="btn btn-primary">Start with NumPy</a>
-        <a href="#libraries" class="btn btn-outline">Explore Libraries</a>
+    <div class="profile-section">
+      <div class="profile-container">
+        <!-- 3D Profile Card -->
+        <div class="profile-card-3d">
+          <div class="profile-card-inner">
+            <div class="profile-card">
+              <div class="profile-image-container">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADcANwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWm5ydn5KjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlbaWmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="AMD - AI Engineer" class="profile-image">
+              </div>
+              <div style="position: relative; z-index: 2;">
+                <h2 style="text-align: center; color: #B8C5F2; margin-bottom: 0.5rem; font-size: 1.5rem;">Mohammed Khalid</h2>
+                <p style="text-align: center; color: #848B9E; font-size: 0.9rem;">AI Engineer & Data Scientist</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="profile-info">
+          <h1 class="profile-title">AMD</h1>
+          
+          <div class="profile-roles">
+            <span class="role-badge">AI Engineer</span>
+            <span class="role-badge">Data Scientist</span>
+            <span class="role-badge">GenAI Specialist</span>
+          </div>
+
+          <p class="profile-bio">
+            Building production-ready <strong>Machine Learning</strong> and <strong>Generative AI</strong> solutions with deep expertise in LLM applications, RAG systems, semantic search, and intelligent document processing.
+          </p>
+
+          <div class="profile-stats">
+            <div class="stat-item library-card-3d">
+              <div class="stat-number">150+</div>
+              <div class="stat-label">Code Examples</div>
+            </div>
+            <div class="stat-item library-card-3d">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Major Libraries</div>
+            </div>
+            <div class="stat-item library-card-3d">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Learning Path</div>
+            </div>
+          </div>
+
+          <div class="profile-cta">
+            <a href="https://www.linkedin.com/in/a-mohammad-khalid-381b8a341" target="_blank" rel="noopener" class="btn-social linkedin">
+              <span>🔗</span> LinkedIn
+            </a>
+            <a href="https://github.com/Amdkhalid8214" target="_blank" rel="noopener" class="btn-social github">
+              <span>⭐</span> GitHub
+            </a>
+            <a href="numpy.html" class="btn btn-primary">Start Learning</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -66,30 +372,30 @@
   <section class="section" id="libraries">
     <div class="container">
       <div class="section-title fade-in">
-        <h2>The Essential Stack</h2>
+        <h2>Master the Essential Stack</h2>
         <p>Four powerful libraries that form the foundation of scientific computing and data visualization in Python.
         </p>
       </div>
       <div class="grid-2">
-        <a href="numpy.html" class="card tilt-card feature-card fade-in stagger-1">
+        <a href="numpy.html" class="card tilt-card feature-card fade-in stagger-1 library-card-3d">
           <div class="card-icon">🔢</div>
           <h3>NumPy</h3>
           <p>The fundamental package for numerical computing. Master n-dimensional arrays, broadcasting, vectorization,
             linear algebra and random sampling.</p>
         </a>
-        <a href="pandas.html" class="card tilt-card feature-card fade-in stagger-2">
+        <a href="pandas.html" class="card tilt-card feature-card fade-in stagger-2 library-card-3d">
           <div class="card-icon">📊</div>
           <h3>Pandas</h3>
           <p>High-performance data structures and tools for data analysis. Series, DataFrames, grouping, merging, time
             series and missing data handling.</p>
         </a>
-        <a href="matplotlib.html" class="card tilt-card feature-card fade-in stagger-3">
+        <a href="matplotlib.html" class="card tilt-card feature-card fade-in stagger-3 library-card-3d">
           <div class="card-icon">📈</div>
           <h3>Matplotlib</h3>
           <p>The most widely used plotting library. Figures, axes, line/scatter/bar plots, customization, subplots, 3D
             visualization and animation.</p>
         </a>
-        <a href="seaborn.html" class="card tilt-card feature-card fade-in stagger-4">
+        <a href="seaborn.html" class="card tilt-card feature-card fade-in stagger-4 library-card-3d">
           <div class="card-icon">🎨</div>
           <h3>Seaborn</h3>
           <p>Statistical data visualization built on Matplotlib. Beautiful defaults, relational & categorical plots,
@@ -107,20 +413,17 @@
         <p>Designed for clarity, completeness and professional presentation.</p>
       </div>
       <div class="grid-3">
-        <div class="card fade-in">
-          <h4>Complete Coverage</h4>
-          <p>Every major concept is explained with working code examples — from array creation to advanced statistical
-            plots.</p>
+        <div class="card fade-in library-card-3d">
+          <h4>✨ Complete Coverage</h4>
+          <p>Every major concept is explained with working code examples — from array creation to advanced statistical plots.</p>
         </div>
-        <div class="card fade-in">
-          <h4>Modern Design</h4>
-          <p>3D hover effects, smooth transitions, particle backgrounds and a carefully crafted dark theme optimized for
-            long reading sessions.</p>
+        <div class="card fade-in library-card-3d">
+          <h4>🎨 Modern Design</h4>
+          <p>3D animations, smooth transitions, particle backgrounds and a carefully crafted dark theme optimized for long reading sessions.</p>
         </div>
-        <div class="card fade-in">
-          <h4>Practical Focus</h4>
-          <p>Real-world patterns, best practices and ready-to-use snippets you can adapt immediately in your own
-            projects.</p>
+        <div class="card fade-in library-card-3d">
+          <h4>🚀 Practical Focus</h4>
+          <p>Real-world patterns, best practices and ready-to-use snippets you can adapt immediately in your own projects.</p>
         </div>
       </div>
     </div>
@@ -133,22 +436,22 @@
         <h2>Recommended Learning Path</h2>
       </div>
       <div class="grid-4">
-        <div class="card fade-in" style="text-align:center;">
+        <div class="card fade-in library-card-3d" style="text-align:center;">
           <div style="font-size:2rem;margin-bottom:0.75rem;color:var(--neon-blue);">01</div>
           <h4>NumPy</h4>
           <p>Build solid foundations with arrays and numerical operations.</p>
         </div>
-        <div class="card fade-in" style="text-align:center;">
+        <div class="card fade-in library-card-3d" style="text-align:center;">
           <div style="font-size:2rem;margin-bottom:0.75rem;color:var(--neon-blue);">02</div>
           <h4>Pandas</h4>
           <p>Learn structured data manipulation and analysis.</p>
         </div>
-        <div class="card fade-in" style="text-align:center;">
+        <div class="card fade-in library-card-3d" style="text-align:center;">
           <div style="font-size:2rem;margin-bottom:0.75rem;color:var(--neon-blue);">03</div>
           <h4>Matplotlib</h4>
           <p>Create publication-quality visualizations from scratch.</p>
         </div>
-        <div class="card fade-in" style="text-align:center;">
+        <div class="card fade-in library-card-3d" style="text-align:center;">
           <div style="font-size:2rem;margin-bottom:0.75rem;color:var(--neon-blue);">04</div>
           <h4>Seaborn</h4>
           <p>Produce statistical graphics with elegant defaults.</p>
@@ -162,7 +465,8 @@
     <div class="footer-content">
       <div class="footer-brand">
         <h3>AMD<span class="text-gradient"></span></h3>
-        <p>A professional multi-page resource for mastering the Python data science visualization stack.</p>
+        <p>AI Engineer | Data Scientist | Generative AI Specialist</p>
+        <p>A professional interactive platform for mastering the Python data science stack.</p>
       </div>
       <div>
         <h4>Libraries</h4>
@@ -183,15 +487,16 @@
         </ul>
       </div>
       <div>
-        <h4>About</h4>
+        <h4>Connect</h4>
         <ul>
+          <li><a href="https://github.com/Amdkhalid8214" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/a-mohammad-khalid-381b8a341" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="index.html">Home</a></li>
-          <li><a href="#libraries">Overview</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 AMD · Built for learners & professionals</p>
+      <p>© 2026 AMD · AI Engineer & Data Scientist · Built with 3D Magic ✨</p>
     </div>
   </footer>
 
